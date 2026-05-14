@@ -35,3 +35,31 @@
     <footer>
         <p>© 2026 The Four Silhouettes | All Rights Reserved</p>
     </footer>
+
+<script>
+            function updateCartCount() {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            let totalQty = 0;
+
+            cart.forEach(function(item) {
+                totalQty += item.quantity;
+            });
+
+            let cartLink = document.querySelector(".cart");
+
+            if (cartLink) {
+                cartLink.innerText = "Cart (" + totalQty + ")";
+            }
+        }
+
+        renderCart();
+        updateCartCount();
+
+        const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector("nav");
+
+menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+
+</script>

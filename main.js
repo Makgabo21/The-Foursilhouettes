@@ -35,4 +35,34 @@ document.querySelectorAll(".add-to-cart").forEach((button) => {
 
         alert("Added to cart!");
     });
-});     
+});  
+
+function updateCartCount() {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let totalQty = 0;
+
+    cart.forEach(function(item) {
+        totalQty += item.quantity;
+    });
+
+    let cartLink = document.querySelector(".cart");
+
+    if (cartLink) {
+        cartLink.innerText = "Cart (" + totalQty + ")";
+    }
+}
+
+
+const menuToggle = document.querySelector(".menu-toggle");
+const nav = document.querySelector("nav");
+
+menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+});
+
+
+window.addEventListener("storage", function () {
+    updateCartCount();
+});
+
+updateCartCount();
