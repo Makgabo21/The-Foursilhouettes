@@ -1,0 +1,1 @@
+let makgabo = "absent"
