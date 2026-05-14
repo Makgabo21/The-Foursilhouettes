@@ -28,11 +28,13 @@
 
     <section id="cart-container"></section>
 
+
     <h2 class="cart-total">
         Total: R<span id="total">0</span>
     </h2>
 
     <footer>
+
         <p>© 2026 The Four Silhouettes | All Rights Reserved</p>
     </footer>
 
@@ -83,6 +85,34 @@
 
             totalEl.innerText = total;
         }
+
+           function increaseQty(index) {
+            cart[index].quantity += 1;
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+        }
+
+        function decreaseQty(index) {
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+            } else {
+                cart.splice(index, 1);
+            }
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+          
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem("cart", JSON.stringify(cart));
+            renderCart();
+            updateCartCount();
+            alert("Item Removed")
+        }
+        
         function updateCartCount() {
             let cart = JSON.parse(localStorage.getItem("cart")) || [];
             let totalQty = 0;
@@ -110,5 +140,4 @@
 
     </script>
 </body>
-
 </html>
