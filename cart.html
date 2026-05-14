@@ -35,3 +35,56 @@
     <footer>
         <p>© 2026 The Four Silhouettes | All Rights Reserved</p>
     </footer>
+
+    <script>
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const container = document.getElementById("cart-container");
+const totalEl = document.getElementById("total");
+
+
+function renderCart() {
+    container.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p class='empty-cart'>Your cart is empty</p>";
+        totalEl.innerText = 0;
+        return;
+    }
+
+    cart.forEach(function(item, index) {
+
+        let subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        container.innerHTML +=
+            "<div class='product-card'>" +
+
+                "<img src='" + item.img + "' />" +
+                "<h3>" + item.name + "</h3>" +
+                "<p>Size: " + item.size + "</p>" +
+                "<p>Price: R" + item.price + "</p>" +
+
+                "<div class='quantity-controls'>" +
+                    "<button onclick='decreaseQty(" + index + ")'>-</button>" +
+                    "<span>" + item.quantity + "</span>" +
+                    "<button onclick='increaseQty(" + index + ")'>+</button>" +
+                "</div>" +
+
+                "<p class='price'>Subtotal: R" + subtotal + "</p>" +
+
+                "<button onclick='removeItem(" + index + ")' class='add-to-cart'>" +
+                    "Remove" +
+                "</button>" +
+
+            "</div>";
+    });
+
+    totalEl.innerText = total;
+}
+
+
+    </script>
+    </body>
+</html>
